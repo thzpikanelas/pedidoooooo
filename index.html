@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>chattt my love</title>
+
+    <style>
+        body {
+            background-color: red;
+            margin: 0;
+            padding: 0;
+        }
+
+        .painel {
+            margin: auto;
+            background-color: white;
+            width: 500px;
+            height: 650px;
+            border-radius: 20px;
+            text-align: center;
+            padding-top: 30px;
+            font-family: Arial, sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #sim {
+            height: 40px;
+            width: 60px;
+            background-color: red;
+            border: 2px solid white;
+            border-radius: 10px;
+            color: white;
+            margin-left: -50px;
+        }
+
+        #nao {
+            position: absolute;
+            height: 40px;
+            width: 60px;
+            background-color: red;
+            border: 2px solid white;
+            border-radius: 10px;
+            color: white;
+            margin-left: 10px;
+        }
+
+        /* Efeito máquina de escrever */
+        #textoDigitando {
+            white-space: pre-line;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 16px;
+            margin: 0 20px 20px;
+            border-right: 2px solid black;
+            display: inline-block;
+            animation: cursor 0.7s steps(2) infinite;
+        }
+
+        @keyframes cursor {
+            0% { border-color: black; }
+            50% { border-color: transparent; }
+            100% { border-color: black; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="painel">
+        <h1><strong>
+            <div id="textoDigitando"></div>
+        </strong></h1>
+
+        <h2><strong>Audio, favor ativar</strong></h2>
+        <audio src="musica.mp3" controls autoplay></audio>
+
+        <img src="https://gifman.net/wp-content/uploads/2019/06/ursinho-fofo-apaixonado.gif" alt="ursinho fofo apaixonado">
+
+        <h1><strong>Aceita Namorar Comigo?</strong></h1>
+
+        <a href=""><button id="sim">Sim!</button></a>
+        <button onmouseover="fuja()" id="nao">Não!</button>
+    </div>
+
+    <script>
+        function fuja() {
+            var botaoNao = document.getElementById("nao");
+
+            var larguraJanela = window.innerWidth;
+            var alturaJanela = window.innerHeight;
+
+            var maxX = larguraJanela - botaoNao.offsetWidth;
+            var maxY = alturaJanela - botaoNao.offsetHeight;
+
+            var aleatorioX = Math.floor(Math.random() * maxX);
+            var aleatorioY = Math.floor(Math.random() * maxY);
+
+            botaoNao.style.left = aleatorioX + "px";
+            botaoNao.style.top = aleatorioY + "px";
+        }
+
+        // Texto sendo digitado
+        const texto = `Chattttt… desde que você apareceu, meu mundo ficou mais leve. 
+Quero te ver sorrir sempre, e se um dia a tristeza tentar te alcançar, 
+vou estar aqui pra te salvar dela. Meu maior desejo é te ajudar a encontrar tua felicidade. 
+Você é mais do que especial pra mim.`;
+
+        const elemento = document.getElementById("textoDigitando");
+        let index = 0;
+
+        function escrever() {
+            if (index < texto.length) {
+                elemento.innerHTML += texto.charAt(index);
+                index++;
+                setTimeout(escrever, 60); // Velocidade de digitação
+            }
+        }
+
+        escrever();
+    </script>
+</body>
+</html>
